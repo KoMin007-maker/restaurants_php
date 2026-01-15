@@ -38,13 +38,12 @@ if(isset($_SESSION['user_id'])){
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
     <title>Document</title>
     <style>
         *{
             padding : 0;
             margin : 0;
-            overflow-x: hidden;
         }
         body {
             margin : 0;
@@ -81,8 +80,8 @@ if(isset($_SESSION['user_id'])){
         }
 
         .main table{
-            width : 50rem;
-            margin-left: 30px;
+            width : 60rem;
+            margin-left: 70px;
             border-collapse : collapse;
         }
 
@@ -113,6 +112,11 @@ if(isset($_SESSION['user_id'])){
         .sidebar a:hover {
             transform: scale(1.1);
         }
+        .del_success {
+            background-color : red;
+            margin-left : 30px;
+            display : inline-block;
+        }
     </style>
 </head>
 <body>
@@ -127,6 +131,13 @@ if(isset($_SESSION['user_id'])){
             <a href="view_order_items.php">View Orders</a>
         </div>
         <div class="main">
+            <?php if(isset($_SESSION['success'])): ?>
+                <div class="del_success">
+                    <?= $_SESSION['success'] ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                <?php unset($_SESSION['success']) ?>
+            <?php endif ?>    
             <table>
             <thead>    
                 <tr>
@@ -161,6 +172,7 @@ if(isset($_SESSION['user_id'])){
                     <td><?php echo $row['id'] ?></td>
                     <td><?php echo $row['status'] ?></td>
                     <td>
+                        <div class="btn-group">
                         <form class="" action="update_item_status.php" method="post">
                             <input type="text" name="order_id" value="<?php echo $row['id']; ?>" hidden>
                             <select style="background-color: lightgreen;" name="status" id="">
@@ -169,6 +181,8 @@ if(isset($_SESSION['user_id'])){
                             </select>
                             <input class="ms-2" style="background-color:gray;color:white;" type="submit" name="submit" value="submit">
                         </form>
+                        <a href="delete_orders.php?orders_id=<?= $row['id'] ?>" class="btn btn-warning">Delete</a>
+                        </div>
                     </td>
                 </tr>
                 <?php } ?>

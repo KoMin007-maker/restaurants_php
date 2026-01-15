@@ -108,7 +108,7 @@
                 <li><a href="register.php">Registration</a></li>
             <?php } ?> 
             <?php if(isset($_SESSION['user_id'])){ ?>
-            <li><a href="">Dashboard</a></li>
+            <li><a href="admin/admin_dashboard.php">Dashboard</a></li>
             <li><a href="logout.php">Logout</a></li>
             <?php } ?>
         </ul>
